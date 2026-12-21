@@ -40,7 +40,7 @@ body.st-a{background:#f7f0e1;color:#2c2118;font-family:'Naskh','Noto Naskh Arabi
 .st-a .art img.pic{width:128px;height:128px;display:block}
 .st-a .art{flex-wrap:wrap;max-width:420px;margin-left:auto;margin-right:auto}
 .st-a .art img.cnt{width:46px;height:46px;margin:0 1px;display:block}
-.st-a .art.grid5{display:grid;grid-template-columns:repeat(5,44px);gap:8px;justify-content:center;justify-items:center}
+.st-a .art.grid5{display:grid;gap:8px;justify-content:center;justify-items:center}
 .st-a .art.grid5 img.cnt{width:44px;height:44px;margin:0}
 .st-a .art svg .sh1,.st-a .art svg .sh2,.st-a .art svg .sh3{fill:#fbf6ea;stroke:#3a2c1f;stroke-width:1.35;stroke-linejoin:round}
 .st-a .art svg .ln{fill:none;stroke:#3a2c1f;stroke-width:1.35;stroke-linecap:round}
@@ -113,7 +113,7 @@ function render() {
   var art = el('art');
   var many = (q.count > 5);
   art.className = many ? 'art grid5' : 'art';
-  if (q.count) { var h = ''; for (var n = 0; n < q.count; n++) { h += '<img class="cnt" src="img/' + q.icon + '.svg" alt="">'; } art.innerHTML = h; art.style.display = many ? 'grid' : 'flex'; }
+  if (q.count) { var h = ''; for (var n = 0; n < q.count; n++) { h += '<img class="cnt" src="img/' + q.icon + '.svg" alt="">'; } art.innerHTML = h; art.style.display = many ? 'grid' : 'flex'; if (many) { var cols = q.count <= 6 ? 3 : (q.count <= 8 ? 4 : 5); art.style.gridTemplateColumns = 'repeat(' + cols + ',44px)'; } }
   else if (q.img) { art.innerHTML = '<img class="pic" src="' + q.img + '" alt="">'; art.style.display = 'flex'; }
   else if (q.svg) { art.innerHTML = q.svg; art.style.display = 'flex'; }
   else { art.innerHTML = ''; art.style.display = 'none'; }
