@@ -46,6 +46,18 @@ body.st-a{background:#f7f0e1;color:#2c2118;font-family:'Naskh','Noto Naskh Arabi
 .st-a .opt:active{background:#efe5d0}
 .st-a .opt.ok{background:#e9efe2;border-color:#8fa77c;color:#3d5230}
 .st-a .opt.no{background:#f6e7e2;border-color:#c08d7d;color:#7d4638}
+.st-a .start{text-align:center;padding:26px 6px 10px}
+.st-a .orn{margin:0 auto 18px;width:96px;height:96px;color:#3a2c1f}
+.st-a .orn svg{width:96px;height:96px}
+.st-a .orn svg .sh1,.st-a .orn svg .sh2,.st-a .orn svg .sh3{fill:#fbf6ea;stroke:#3a2c1f;stroke-width:1.4;stroke-linejoin:round}
+.st-a .orn svg .ln{fill:none;stroke:#3a2c1f;stroke-width:1.4;stroke-linecap:round}
+.st-a .schip{font-size:12px;letter-spacing:.16em;color:#8a7554}
+.st-a h1.sh1t{font-size:clamp(27px,7vw,34px);font-weight:600;margin:10px 0 14px;letter-spacing:.01em}
+.st-a .instr{font-size:19px;line-height:1.95;color:#4a3b2a;margin:0 auto 10px;max-width:26em}
+.st-a .meta{font-size:13px;color:#9a8768;letter-spacing:.08em;margin:0 0 24px}
+.st-a .startbtn{display:block;width:100%;margin:0 0 6px;padding:19px 16px;font-family:inherit;font-size:23px;
+  color:#2c2118;background:transparent;border:1px solid #8a6a3b;border-radius:0;letter-spacing:.02em}
+.st-a .startbtn:active{background:#efe5d0}
 .st-a footer{margin-top:30px;text-align:center;font-size:11.5px;color:#9a8768;letter-spacing:.03em}
 
 </style>
@@ -54,7 +66,15 @@ body.st-a{background:#f7f0e1;color:#2c2118;font-family:'Naskh','Noto Naskh Arabi
 <div class="wrap">
   <div class="brand"><b>تبارك أكاديمي</b><span>العربية بين يديك · المستوى الأول</span></div>
   <div class="rule"></div>
-  <div class="card">
+  <div class="start" id="start">
+    <div class="orn"><svg viewBox="0 0 120 120" aria-hidden="true"><path class="sh1" d="M18 34c14-6 28-4 42 4 14-8 28-10 42-4v56c-14-6-28-4-42 4-14-8-28-10-42-4z"/><path class="ln" d="M60 38v56"/><path class="ln" d="M30 48c8-2 16 0 22 4M30 60c8-2 16 0 22 4M68 52c6-4 14-6 22-4M68 64c6-4 14-6 22-4"/><path class="sh2" d="M84 18l10 6-18 30-8 4 2-9z"/></svg></div>
+    <div class="schip">اللَّعِبَة 2 · الْأُسْرَة</div>
+    <h1 class="sh1t">اللَّعِبَةُ الثَّانِيَة</h1>
+    <p class="instr">اِقْرَأِ السُّؤَال، وَانْظُرْ إِلَى الْحِوَارِ أَوِ الصُّورَة، ثُمَّ اخْتَرِ الْجَوَابَ الصَّحِيح.</p>
+    <p class="meta" id="qcount"></p>
+    <button class="startbtn" id="startbtn" type="button">اِبْدَأِ اللَّعِب</button>
+  </div>
+  <div class="card" id="game" style="display:none">
   <div class="chip">اللَّعِبَة 2 · الْأُسْرَة</div>
   <div class="bar"><i id="bar"></i></div>
   <div class="qnum" id="qnum"></div>
@@ -64,6 +84,7 @@ body.st-a{background:#f7f0e1;color:#2c2118;font-family:'Naskh','Noto Naskh Arabi
   <p class="en" id="en"></p>
   <div class="opts" id="opts"></div>
   <div class="feedback" id="feedback"></div>
+  </div>
   </div>
   <footer>تبارك أكاديمي · أَلْعَابٌ تَفَاعُلِيَّةٌ مِنْ كِتَابِ «العربية بين يديك»</footer>
 </div>
@@ -134,6 +155,9 @@ function done() {
   el('opts').appendChild(b);
   el('feedback').textContent = '';
 }
+el('qcount').textContent = arNum(Q.length) + ' سُؤَالًا';
+el('startbtn').onclick = function () { el('start').style.display = 'none'; el('game').style.display = 'block'; };
+if (qs.get('q')) { el('start').style.display = 'none'; el('game').style.display = 'block'; }
 render();
 
 </script>
